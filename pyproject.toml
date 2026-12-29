@@ -46,8 +46,8 @@ required-environments = [
 
 [tool.ruff]
 output-format = "full"  # <full|concise>
-fix = true
-target-version = "py313"
+line-length = 100
+target-version = "py39"
 
 [tool.ruff.lint]
 select = [
@@ -58,6 +58,7 @@ select = [
     "A",    # builtins
     "DTZ",  # datetime footguns
     "T10",  # breakpoints
+    "I",    # import sorting
     "ISC",  # implicit string concatenation
     "PT",   # pytest style
     "SIM",  # simplify
@@ -76,7 +77,6 @@ ignore = [
     "PT007",   # Opinions about types for pytest.parametrize
     "PTH123",  # Allow builtin open()
     "PLR",     # pylint refactors
-    "ERA001",  # Allow section comments (not commented-out code)
 ]
 
 # Allow unused variables when underscore-prefixed.
@@ -89,22 +89,6 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 ]
 "src/**/*" = [
     "PT",  # Disable pytest rules for src files
-]
-"src/app.py" = [
-    "F403",  # Allow star imports from constants
-    "F405",  # Allow undefined names from star imports
-]
-"src/actions/get_cert_info.py" = [
-    "F403",  # Allow star imports from constants
-    "F405",  # Allow undefined names from star imports
-]
-"src/actions/ip_reputation.py" = [
-    "F403",  # Allow star imports from constants
-    "F405",  # Allow undefined names from star imports
-]
-"src/actions/domain_reputation.py" = [
-    "F403",  # Allow star imports from constants
-    "F405",  # Allow undefined names from star imports
 ]
 
 [tool.ruff.lint.pyupgrade]

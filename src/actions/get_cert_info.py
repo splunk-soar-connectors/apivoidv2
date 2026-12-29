@@ -178,18 +178,14 @@ def get_cert_info(
     validity = details.get("validity", {})
     extensions = details.get("extensions", {})
 
-    key_usages_str = (
-        ", ".join(details.get("key_usages", [])) if details.get("key_usages") else None
-    )
+    key_usages_str = ", ".join(details.get("key_usages", [])) if details.get("key_usages") else None
     extended_key_usages_str = (
         ", ".join(details.get("extended_key_usages", []))
         if details.get("extended_key_usages")
         else None
     )
     crl_endpoints_str = (
-        ", ".join(details.get("crl_endpoints", []))
-        if details.get("crl_endpoints")
-        else None
+        ", ".join(details.get("crl_endpoints", [])) if details.get("crl_endpoints") else None
     )
 
     subject_org_unit_str = (
@@ -198,21 +194,16 @@ def get_cert_info(
         else None
     )
     issuer_org_unit_str = (
-        ", ".join(issuer.get("organization_unit", []))
-        if issuer.get("organization_unit")
-        else None
+        ", ".join(issuer.get("organization_unit", [])) if issuer.get("organization_unit") else None
     )
 
-    subject_street_str = (
-        ", ".join(subject.get("street", [])) if subject.get("street") else None
-    )
+    subject_street_str = ", ".join(subject.get("street", [])) if subject.get("street") else None
 
     authority_info_list = details.get("authority_info", [])
     authority_info_str = None
     if authority_info_list:
         authority_info_parts = [
-            f"{item.get('method')}: {item.get('location')}"
-            for item in authority_info_list
+            f"{item.get('method')}: {item.get('location')}" for item in authority_info_list
         ]
         authority_info_str = ", ".join(authority_info_parts)
 

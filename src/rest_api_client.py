@@ -48,9 +48,7 @@ def _make_api_request(endpoint: str, asset: Asset, params: dict) -> dict:
     logger.progress("Making API request to: %s", url)
 
     try:
-        response = requests.post(
-            url, json=params, headers=headers, timeout=DEFAULT_TIMEOUT
-        )
+        response = requests.post(url, json=params, headers=headers, timeout=DEFAULT_TIMEOUT)
         response.raise_for_status()
         data = response.json()
     except requests.exceptions.HTTPError as e:
