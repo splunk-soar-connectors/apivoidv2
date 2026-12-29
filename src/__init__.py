@@ -12,6 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from . import app, actions, apivoid_consts, asset, rest_api_client
+from . import actions, apivoid_consts, app, asset, rest_api_client
 
 __all__ = ["actions", "apivoid_consts", "app", "asset", "rest_api_client"]

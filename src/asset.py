@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from soar_sdk.asset import BaseAsset, AssetField
+from soar_sdk.asset import AssetField, BaseAsset
 
 
 class Asset(BaseAsset):
