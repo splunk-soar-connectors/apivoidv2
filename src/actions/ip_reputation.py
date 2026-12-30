@@ -18,7 +18,7 @@ from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
 from soar_sdk.params import Param, Params
 
-from ..apivoid_consts import *
+from .. import apivoid_consts as consts
 from ..asset import Asset
 from ..rest_api_client import _make_api_request
 
@@ -137,17 +137,17 @@ def ip_reputation(
     asset: Asset,
 ) -> IpReputationDetails:
     """Check IP address reputation against multiple blacklist engines."""
-    logger.progress(MSG_QUERYING_IP_REP.format(param.ip))
+    logger.progress(consts.MSG_QUERYING_IP_REP.format(param.ip))
 
     params = {"ip": param.ip}
-    data = _make_api_request(ENDPOINT_IP_REPUTATION, asset, params)
+    data = _make_api_request(consts.ENDPOINT_IP_REPUTATION, asset, params)
 
-    blacklists = data.get(KEY_BLACKLISTS)
+    blacklists = data.get(consts.KEY_BLACKLISTS)
     if not blacklists:
-        raise ActionFailure(ERROR_NO_BLACKLIST_DATA)
+        raise ActionFailure(consts.ERROR_NO_BLACKLIST_DATA)
 
     engines_list = []
-    engines_data = blacklists.get(KEY_ENGINES, {})
+    engines_data = blacklists.get(consts.KEY_ENGINES, {})
     for engine_name, engine_info in engines_data.items():
         engines_list.append(
             IpBlacklistEngine(

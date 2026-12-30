@@ -16,6 +16,7 @@ from soar_sdk.app import App
 from soar_sdk.exceptions import ActionFailure, AssetMisconfiguration
 from soar_sdk.logging import getLogger
 
+from . import apivoid_consts as consts
 from .actions.domain_reputation import (
     DomainReputationDetails,
     DomainReputationParams,
@@ -34,7 +35,6 @@ from .actions.ip_reputation import (
     IpReputationSummary,
 )
 from .actions.ip_reputation import ip_reputation as ip_reputation_action
-from .apivoid_consts import *
 from .asset import Asset
 from .rest_api_client import _make_api_request
 
@@ -59,23 +59,23 @@ app = App(
 @app.test_connectivity()
 def test_connectivity(soar: SOARClient, asset: Asset) -> None:
     """Test connectivity to APIVoid v2 API"""
-    logger.progress(MSG_CONNECTING_TO_SERVER)
+    logger.progress(consts.MSG_CONNECTING_TO_SERVER)
 
     try:
         # Test API connectivity with SSL Info endpoint
-        params = {"host": TEST_DOMAIN}
-        data = _make_api_request(ENDPOINT_SSL_INFO, asset, params)
+        params = {"host": consts.TEST_DOMAIN}
+        data = _make_api_request(consts.ENDPOINT_SSL_INFO, asset, params)
 
         # Validate response structure
-        if not data.get(KEY_CERTIFICATE):
-            raise AssetMisconfiguration(ERROR_UNEXPECTED_RESPONSE)
+        if not data.get(consts.KEY_CERTIFICATE):
+            raise AssetMisconfiguration(consts.ERROR_UNEXPECTED_RESPONSE)
 
-        logger.progress(MSG_TEST_CONNECTIVITY_PASSED)
+        logger.progress(consts.MSG_TEST_CONNECTIVITY_PASSED)
 
     except Exception as e:
-        logger.error(MSG_TEST_CONNECTIVITY_FAILED)
+        logger.error(consts.MSG_TEST_CONNECTIVITY_FAILED)
         raise ActionFailure(
-            f"{MSG_TEST_CONNECTIVITY_FAILED}: {e!s}",
+            f"{consts.MSG_TEST_CONNECTIVITY_FAILED}: {e!s}",
             action_name="test connectivity",
         ) from e
 

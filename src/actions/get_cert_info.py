@@ -18,7 +18,7 @@ from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
 from soar_sdk.params import Param, Params
 
-from ..apivoid_consts import *
+from .. import apivoid_consts as consts
 from ..asset import Asset
 from ..rest_api_client import _make_api_request
 
@@ -160,14 +160,14 @@ def get_cert_info(
     asset: Asset,
 ) -> CertificateDetails:
     """Get certificate information for a domain."""
-    logger.progress(MSG_QUERYING_CERT_INFO.format(param.domain))
+    logger.progress(consts.MSG_QUERYING_CERT_INFO.format(param.domain))
 
     params = {"host": param.domain}
-    data = _make_api_request(ENDPOINT_SSL_INFO, asset, params)
+    data = _make_api_request(consts.ENDPOINT_SSL_INFO, asset, params)
 
-    cert = data.get(KEY_CERTIFICATE)
+    cert = data.get(consts.KEY_CERTIFICATE)
     if not cert:
-        raise ActionFailure(ERROR_NO_CERT_DATA)
+        raise ActionFailure(consts.ERROR_NO_CERT_DATA)
 
     cert_found = cert.get("found", False)
     details = cert.get("details", {})
